@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vượt Vũ Môn luyện thi</title>
+<meta name="claude:search" content="Trang luyện thi miễn phí cho học sinh lớp 1 đến 5: IOE, TIMO, HKIMO, Trạng Nguyên Tiếng Việt và toán trong nước. Chọn kỳ thi và lớp, làm đề đánh số có tính giờ, đánh dấu đề đã làm, hoặc luyện từng phần, xem điểm, lời giải và ôn lại câu sai. Nền xanh nước, cá chép đỏ vượt vũ môn. Practice test, quiz, mock exam for Vietnamese primary students.">
+<meta name="description" content="Luyện thi miễn phí lớp 1-5: IOE, TIMO, HKIMO, Trạng Nguyên Tiếng Việt, toán trong nước. Đề đánh số theo đúng số câu và thời gian thi, có lời giải.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="#ioe" id="home">Vượt Vũ Môn</a><nav><button id="toWrong" type="button">Sổ câu sai</button><button id="toHist" type="button">Kết quả</button></nav></header>
+<main id="app"></main>
+<footer><p>Câu hỏi do trang này tự soạn theo dạng bài của các kỳ thi, không phải đề chính thức. Trang không thuộc ban tổ chức IOE, TIMO, HKIMO, Trạng Nguyên Tiếng Việt hay ViOlympic. Số câu, thời gian và thang điểm theo thông tin tra cứu về các kỳ thi mùa 2026-2027; tỉ lệ từng dạng bài trong đề IOE, Trạng Nguyên và điểm mỗi câu ViOlympic là ước lượng của trang.</p></footer>
+<template id="hero">
+<svg id="scene" viewBox="0 0 520 440" role="img" aria-label="Cá chép đỏ nhảy qua cổng Vũ Môn">
+<defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd95a"/><stop offset="1" stop-color="#ffb02e"/></linearGradient>
+<linearGradient id="carp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4512c"/><stop offset="1" stop-color="#d42a1c"/></linearGradient>
+<linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e2fbf7"/><stop offset="1" stop-color="#7fd6d2"/></linearGradient>
+<clipPath id="body"><path d="M40 0C70-52 170-62 232-18C246-8 252 0 252 6C250 16 240 24 226 30C166 58 74 46 40 0Z"/></clipPath><clipPath id="sea"><path d="M0-60H520V436H0Z"/></clipPath></defs>
+<circle cx="270" cy="170" r="148" fill="url(#sun)"/>
+<path d="M-60 440C-10 300 96 200 130 250C160 190 190 210 214 290L214 440H-60Z" fill="#0a5f70"/><path d="M580 440C530 290 440 180 408 244C380 200 350 220 326 290V440H580Z" fill="#0a5f70"/>
+<path d="M70 300C90 240 112 224 130 250C120 280 100 300 96 340Z" fill="#137f8d"/><path d="M430 330C440 280 430 250 408 244C392 270 380 300 384 340Z" fill="#137f8d"/>
+<path d="M196 160H344V440H196Z" fill="url(#fall)"/><g stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M216 180V300M246 200V360M284 176V260M318 190V340M300 300V400"/></g>
+<g><path d="M150 150H178V400H150ZM362 150H390V400H362Z" fill="#b3261b"/><path d="M168 150H178V400H168ZM380 150H390V400H380Z" fill="#87170f"/><path d="M142 392H186V412H142ZM354 392H398V412H354Z" fill="#5c1a12"/><path d="M130 132H410V158H130Z" fill="#c9301f"/><path d="M130 150H410V158H130Z" fill="#87170f"/>
+<path d="M88 104C120 108 140 92 158 66H382C400 92 420 108 452 104C446 128 424 138 400 138H140C116 138 94 128 88 104Z" fill="#17404a"/><path d="M158 66H382L388 76H152Z" fill="#2c6a74"/><g stroke="#2c6a74" stroke-width="4"><path d="M176 80L160 134M208 80L198 134M240 80L236 134M272 80V134M304 80L308 134M336 80L346 134M366 80L384 134"/></g>
+<rect x="216" y="112" width="108" height="42" rx="5" fill="#ffd95a" stroke="#87170f" stroke-width="4"/><text x="270" y="141" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="23" fill="#87170f">Vũ Môn</text></g>
+<g clip-path="url(#sea)"><g transform="translate(116 398) rotate(-47)"><g id="fish">
+<path d="M52 0C20-14-8-58-46-56C-30-32-24-14-26 0C-24 18-34 36-50 60C-8 58 22 18 52 0Z" fill="#ff8a3c"/><path d="M40 0L-30-44M40 0L-34 46M36 0L-18-14M36 2L-18 20" stroke="#d42a1c" stroke-width="4" stroke-linecap="round"/>
+<path d="M100-40C120-84 170-84 196-66C184-56 180-48 178-38Z" fill="#ff8a3c"/><path d="M112-42L132-68M134-44L156-70M156-42L178-64" stroke="#d42a1c" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 0C70-52 170-62 232-18C246-8 252 0 252 6C250 16 240 24 226 30C166 58 74 46 40 0Z" fill="url(#carp)"/>
+<g clip-path="url(#body)"><path d="M30 6C90 30 170 34 256 14V70H30Z" fill="#ffc06b"/><g id="scales" fill="none" stroke="#a91c12" stroke-width="3"></g></g>
+<path d="M192-40C178-14 180 20 196 42" fill="none" stroke="#a91c12" stroke-width="5"/><path d="M150 32C140 58 120 72 98 74C104 56 112 42 122 34Z" fill="#ff8a3c"/><path d="M186 22C176 48 158 62 138 62C144 46 154 32 164 20Z" fill="#ff8a3c"/>
+<circle cx="220" cy="-10" r="11" fill="#fff"/><circle cx="223" cy="-10" r="6" fill="#1a1a1a"/><path d="M250 10C242 14 236 14 230 11" fill="none" stroke="#7d120b" stroke-width="4" stroke-linecap="round"/><path d="M240 18C250 30 262 32 272 28M246 4C260 0 268-6 272-14" fill="none" stroke="#ff8a3c" stroke-width="4" stroke-linecap="round"/></g></g></g>
+<g id="waves"><path d="M0 396C40 376 70 414 116 394C160 376 190 416 240 396C290 376 330 414 380 396C430 378 470 412 520 394V440H0Z" fill="#12909a"/><path d="M0 418C50 402 90 432 140 416C190 402 230 432 290 416C340 402 400 432 450 416C480 408 500 414 520 418V440H0Z" fill="#0b7480"/></g><use href="#waves" x="-1040"/><use href="#waves" x="-520"/><use href="#waves" x="520"/><use href="#waves" x="1040"/>
+<g fill="#e2fbf7"><circle cx="92" cy="352" r="8"/><circle cx="58" cy="366" r="5"/><circle cx="142" cy="372" r="6"/><circle cx="176" cy="356" r="9"/><circle cx="70" cy="328" r="4"/></g>
+</svg></template>
+<script src="js/english.js"></script><script src="js/vietnamese.js"></script><script src="js/extra.js"></script><script src="js/math.js"></script><script src="js/build.js"></script><script src="js/app.js"></script>
+</body>
+</html>
